@@ -19,6 +19,8 @@ const schema = yup
 
 const Login = () => {
   const {
+    watch,
+    register,
     control,
     formState: { errors, isValid },
   } = useForm<IFormLogin>({
@@ -27,7 +29,6 @@ const Login = () => {
     defaultValues,
     reValidateMode: "onChange",
   });
-
   return (
     <Container>
       <LoginContainer>
@@ -35,8 +36,8 @@ const Login = () => {
           <Title>Login</Title>
           <Spacing />
           <Input
-            name="email"
-            placeholder="Email"
+            name="email" 
+            placeholder="Email" 
             control={control}
             errorMessage={errors?.email?.message}
           />
@@ -44,12 +45,12 @@ const Login = () => {
           <Input
             name="password"
             type="password"
-            placeholder="Senha"
+            placeholder="Senha" 
             control={control}
             errorMessage={errors?.password?.message}
           />
           <Spacing />
-          <Button title="Entrar" />
+          <Button title="Entrar" isValid={isValid} />
         </Column>
       </LoginContainer>
     </Container>
